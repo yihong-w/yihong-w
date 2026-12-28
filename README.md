@@ -1,16 +1,33 @@
-## Hey, I'm [Yihong Wang](https://github.com/yihong-w) 👋
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg" />
+    <img src="./assets/header-light.svg" width="100%" alt="Yihong Wang — AI infrastructure, LLM serving and real-time voice. SGLang scheduling, KV cache reuse, and streaming inference." />
+  </picture>
+</p>
 
-![Profile visits](https://visitor-badge.laobi.icu/badge?page_id=yihong-w.yihong-w)
+<p align="center">
+  <a href="https://github.com/sgl-project/sglang/pull/49147"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/serving-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/serving-light.svg" />
+    <img src="./assets/serving-light.svg" width="49%" alt="LLM serving — duplicate-prompt KV reuse proposal in SGLang, with GPU benchmarks. PR #49147." />
+  </picture></a>&nbsp;<a href="https://github.com/sgl-project/sglang-omni/pull/3428"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/voice-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/voice-light.svg" />
+    <img src="./assets/voice-light.svg" width="49%" alt="Real-time voice — opt-in bounded natural finish for MiniCPM-o replies after input ends. Merged SGLang-Omni PR #3428." />
+  </picture></a>
+</p>
 
-I work on open-source AI infrastructure, especially LLM serving and real-time voice models. Two questions I've been exploring lately: when can a scheduler reuse work across identical prompts, and how can a voice model finish its answer after the microphone stops?
+<p align="center">
+  <a href="https://github.com/pulls?q=is%3Apr+author%3Ayihong-w+-user%3Ayihong-w"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/upstream-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/upstream-light.svg" />
+    <img src="./assets/upstream-light.svg" width="100%" alt="Open source — small changes, careful validation, upstream contributions. Explore my pull requests." />
+  </picture></a>
+</p>
 
-### What I'm working on
-
-| Project | Recent work |
-| --- | --- |
-| [SGLang](https://github.com/sgl-project/sglang) | Testing whether identical prompts can share cached KV after the first prefill. I benchmarked the scheduler change on an RTX PRO 6000 and compared output tokens, cache hits, and latency. [Scheduler PR](https://github.com/sgl-project/sglang/pull/49147) |
-| [SGLang-Omni](https://github.com/sgl-project/sglang-omni) | Adding an opt-in natural finish for MiniCPM-o voice replies. I replayed the same spoken question in both modes to check whether the model finished its sentence. [Realtime inference PR](https://github.com/sgl-project/sglang-omni/pull/3428) |
-
----
-
-![Yihong's GitHub activity](https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=yihong-w&theme=vue)
+<p align="center">
+  <a href="https://github.com/yihong-w/llm-inference-lab">Inference Lab</a> ·
+  <a href="https://github.com/sgl-project/sglang">SGLang</a> ·
+  <a href="https://github.com/sgl-project/sglang-omni">SGLang-Omni</a>
+</p>
