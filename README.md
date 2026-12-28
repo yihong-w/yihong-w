@@ -7,6 +7,16 @@
 </p>
 
 <p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/activity-light.svg" />
+    <img src="./assets/activity-light.svg" width="100%" alt="AI infrastructure contributions: 8 merged upstream PRs and 5 open PRs across 5 repositories. Status checked 2026-12-28." />
+  </picture>
+</p>
+
+I work on LLM inference systems: scheduling and KV cache reuse, streaming voice inference, and benchmark correctness. My upstream contributions span **SGLang**, **SGLang-Omni**, **SGLang-Neuron**, **vLLM**, and **OpenRSI**.
+
+<p align="center">
   <a href="https://github.com/sgl-project/sglang/pull/49147"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/serving-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/serving-light.svg" />
@@ -14,17 +24,58 @@
   </picture></a>&nbsp;<a href="https://github.com/sgl-project/sglang-omni/pull/3428"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/voice-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/voice-light.svg" />
-    <img src="./assets/voice-light.svg" width="49%" alt="Real-time voice — opt-in bounded natural finish for MiniCPM-o replies after input ends. Merged SGLang-Omni PR #3428." />
+    <img src="./assets/voice-light.svg" width="49%" alt="Real-time voice — merged MiniCPM-o natural finish #3428 and Haru voice-reference cache #5462 in SGLang-Omni." />
   </picture></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/pulls?q=is%3Apr+author%3Ayihong-w+-user%3Ayihong-w"><picture>
+  <a href="https://github.com/vllm-project/vllm/pull/75949"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/benchmarks-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/benchmarks-light.svg" />
+    <img src="./assets/benchmarks-light.svg" width="49%" alt="Benchmark correctness — vLLM vocabulary bounds #75949 and SGLang LoRA random sampling isolation #59232. Both open." />
+  </picture></a>&nbsp;<a href="https://github.com/sgl-project/sglang-neuron/pull/36"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/runtime-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/runtime-light.svg" />
+    <img src="./assets/runtime-light.svg" width="49%" alt="Runtime reliability — SGLang-Neuron streaming cancellation cleanup #36 and PD balancer regression tests #35. Both open." />
+  </picture></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/pulls?q=is%3Apr+author%3Ayihong-w+repo%3Asgl-project%2Fsglang+repo%3Asgl-project%2Fsglang-omni+repo%3Asgl-project%2Fsglang-neuron+repo%3Avllm-project%2Fvllm+repo%3AOpenRSI-Foundation%2FOpenRSI-Index"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/upstream-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/upstream-light.svg" />
     <img src="./assets/upstream-light.svg" width="100%" alt="Open source — small changes, careful validation, upstream contributions. Explore my pull requests." />
   </picture></a>
 </p>
+
+<!-- contributions:start -->
+
+### In progress · 5 open PRs
+
+| Repository | Contribution | Status |
+| :--- | :--- | :--- |
+| **vllm** | [#75949 · Bound latency prompts by model vocabulary](https://github.com/vllm-project/vllm/pull/75949) | Open |
+| **sglang-neuron** | [#36 · fix: clean up streaming requests cancelled before response headers](https://github.com/sgl-project/sglang-neuron/pull/36) | Open |
+| **sglang-neuron** | [#35 · test: add hardware-independent PD balancer regression tests](https://github.com/sgl-project/sglang-neuron/pull/35) | Open |
+| **sglang** | [#59232 · benchmark: Isolate LoRA sampling from dataset and timing RNGs](https://github.com/sgl-project/sglang/pull/59232) | Open |
+| **sglang** | [#49147 · scheduler: Defer duplicate prompts until KV checkpoint](https://github.com/sgl-project/sglang/pull/49147) | Open |
+
+### Merged upstream · 8 PRs
+
+| Repository | Contribution | Merged |
+| :--- | :--- | :--- |
+| **sglang-omni** | [#5462 · Cache voice-reference codec encodings by WAV hash](https://github.com/sgl-project/sglang-omni/pull/5462) | 2026-12-28 |
+| **OpenRSI-Index** | [#471 · Harness: make the shared Docker test client usable on macOS](https://github.com/OpenRSI-Foundation/OpenRSI-Index/pull/471) | 2026-12-16 |
+| **OpenRSI-Index** | [#470 · Harness: validate finite non-negative task time budgets](https://github.com/OpenRSI-Foundation/OpenRSI-Index/pull/470) | 2026-12-16 |
+| **OpenRSI-Index** | [#469 · Harness: accept ZIP entries without Unix file-type bits](https://github.com/OpenRSI-Foundation/OpenRSI-Index/pull/469) | 2026-12-16 |
+| **OpenRSI-Index** | [#468 · Harness: report invalid UTF-8 reward files as verifier errors](https://github.com/OpenRSI-Foundation/OpenRSI-Index/pull/468) | 2026-12-16 |
+| **sglang-omni** | [#3428 · Let MiniCPM-o replies finish naturally after input end](https://github.com/sgl-project/sglang-omni/pull/3428) | 2026-12-06 |
+| **sglang-omni** | [#5031 · Fix missing Haru dependency in CPU unit test CI](https://github.com/sgl-project/sglang-omni/pull/5031) | 2026-12-06 |
+| **sglang** | [#47680 · mem_cache: Skip Mamba checkpoint donation when slots are exhausted](https://github.com/sgl-project/sglang/pull/47680) | 2026-11-02 |
+
+<sub>Public AI infrastructure contributions · Status checked 2026-12-28 · [Merged PRs](https://github.com/pulls?q=is%3Apr+author%3Ayihong-w+is%3Amerged+repo%3Asgl-project%2Fsglang+repo%3Asgl-project%2Fsglang-omni+repo%3Asgl-project%2Fsglang-neuron+repo%3Avllm-project%2Fvllm+repo%3AOpenRSI-Foundation%2FOpenRSI-Index) · [Open PRs](https://github.com/pulls?q=is%3Apr+author%3Ayihong-w+is%3Aopen+repo%3Asgl-project%2Fsglang+repo%3Asgl-project%2Fsglang-omni+repo%3Asgl-project%2Fsglang-neuron+repo%3Avllm-project%2Fvllm+repo%3AOpenRSI-Foundation%2FOpenRSI-Index)</sub>
+
+<!-- contributions:end -->
 
 <p align="center">
   <a href="https://github.com/yihong-w/llm-inference-lab">Inference Lab</a> ·

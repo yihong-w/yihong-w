@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="104" viewBox="0 0 900 104" role="img" aria-labelledby="title"><title id="title">Open source — explore Yihong Wang’s upstream pull requests</title><style>@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}.pulse{animation:pulse 3s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.pulse{animation:none;opacity:1}}</style><rect x="0.5" y="0.5" width="899" height="103" rx="12" fill="#0d1117" stroke="#30363d" /><text x="24" y="31" fill="#56d6a0" font-family="monospace" font-size="11" font-weight="600" >03 / OPEN SOURCE</text><text x="24" y="60" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="18" font-weight="600" >Small changes. Careful validation. Upstream contributions.</text><text x="24" y="83" fill="#919ba8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" >Explore my pull requests in SGLang, SGLang-Omni and beyond.</text><text x="866" y="60" fill="#56d6a0" font-family="monospace" font-size="11" font-weight="600" text-anchor="end">VIEW PRs ↗</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="104" viewBox="0 0 900 104" role="img" aria-labelledby="title"><title id="title">Open source — explore Yihong Wang’s upstream pull requests</title><style>
+        @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+        @keyframes travel{0%,10%{transform:translateX(0);opacity:0}20%{opacity:1}80%{opacity:1}95%,100%{transform:translateX(235px);opacity:0}}
+        @keyframes stageA{0%,28%{opacity:1}33%,94%{opacity:0}100%{opacity:1}}
+        @keyframes stageB{0%,30%{opacity:0}35%,60%{opacity:1}65%,100%{opacity:0}}
+        @keyframes stageC{0%,62%{opacity:0}67%,94%{opacity:1}100%{opacity:0}}
+        @keyframes wave{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+        .pulse{animation:pulse 3s ease-in-out infinite}
+        .travel{animation:travel 6s linear infinite}
+        .stageA{animation:stageA 9s linear infinite}
+        .stageB{animation:stageB 9s linear infinite}
+        .stageC{animation:stageC 9s linear infinite}
+        .wave{animation:wave 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+        @media(prefers-reduced-motion:reduce){.pulse,.wave{animation:none}.travel,.stageA,.stageB{animation:none;opacity:0}.stageC{animation:none;opacity:1}}
+        </style><rect x="0.5" y="0.5" width="899" height="103" rx="12" fill="#0d1117" stroke="#30363d" /><text x="24" y="31" fill="#56d6a0" font-family="monospace" font-size="11" font-weight="600" >05 / OPEN SOURCE</text><text x="24" y="60" fill="#e6edf3" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="18" font-weight="600" >Small changes. Careful validation. Upstream contributions.</text><text x="24" y="83" fill="#919ba8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" >Explore my pull requests in SGLang, SGLang-Omni and beyond.</text><text x="866" y="60" fill="#56d6a0" font-family="monospace" font-size="11" font-weight="600" text-anchor="end">VIEW PRs ↗</text></svg>

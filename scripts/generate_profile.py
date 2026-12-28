@@ -1,8 +1,10 @@
 """Generate dependency-free, theme-aware artwork for the GitHub profile."""
 from pathlib import Path
 from html import escape
+import json
 
 ROOT = Path(__file__).resolve().parents[1]
+DATA = json.loads((ROOT/'contributions.json').read_text())
 THEMES = {
     'dark': dict(bg='#0d1117', panel='#161b22', inset='#090e15', line='#30363d', text='#e6edf3', muted='#919ba8', blue='#79b8ff', green='#56d6a0', purple='#c5a0ff'),
     'light': dict(bg='#ffffff', panel='#f6f8fa', inset='#f0f4f8', line='#d0d7de', text='#1f2937', muted='#596775', blue='#0969da', green='#087f5b', purple='#8250df'),
@@ -17,7 +19,21 @@ def generate(theme, c):
     def line(x1,y1,x2,y2):
         return f'<path d="M{x1} {y1}H{x2}" stroke="{c["line"]}"/>' if y1==y2 else f'<path d="M{x1} {y1}L{x2} {y2}" stroke="{c["line"]}"/>'
     def save(name,w,h,title,body):
-        style = '<style>@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}.pulse{animation:pulse 3s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.pulse{animation:none;opacity:1}}</style>'
+        style = '''<style>
+        @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+        @keyframes travel{0%,10%{transform:translateX(0);opacity:0}20%{opacity:1}80%{opacity:1}95%,100%{transform:translateX(235px);opacity:0}}
+        @keyframes stageA{0%,28%{opacity:1}33%,94%{opacity:0}100%{opacity:1}}
+        @keyframes stageB{0%,30%{opacity:0}35%,60%{opacity:1}65%,100%{opacity:0}}
+        @keyframes stageC{0%,62%{opacity:0}67%,94%{opacity:1}100%{opacity:0}}
+        @keyframes wave{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+        .pulse{animation:pulse 3s ease-in-out infinite}
+        .travel{animation:travel 6s linear infinite}
+        .stageA{animation:stageA 9s linear infinite}
+        .stageB{animation:stageB 9s linear infinite}
+        .stageC{animation:stageC 9s linear infinite}
+        .wave{animation:wave 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+        @media(prefers-reduced-motion:reduce){.pulse,.wave{animation:none}.travel,.stageA,.stageB{animation:none;opacity:0}.stageC{animation:none;opacity:1}}
+        </style>'''
         svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="title"><title id="title">{escape(title)}</title>{style}{body}</svg>\n'
         (ROOT/'assets'/f'{name}-{theme}.svg').write_text(svg)
 
@@ -33,15 +49,26 @@ def generate(theme, c):
     for y,k,v,col in [(184,'serving','SGLang · scheduling · KV cache','blue'),(210,'voice','SGLang-Omni · streaming inference','purple'),(236,'method','Benchmark · validate · contribute','text')]:
         b += text(28,y,k,11,'muted',True)+text(102,y,v,11,col,True)
     b += rect(487,57,385,194,'inset',r=8)
-    b += text(505,80,'REUSE WORK. KEEP TOKENS FLOWING.',10,'muted',True,600)
-    for x,label,col in [(507,'PREFILL','blue'),(627,'KV CACHE','green'),(747,'DECODE','purple')]:
-        b += rect(x,111,102,40,'panel',col,6)+text(x+51,135,label,11,col,True,600,'text-anchor="middle"')
-    b += text(613,136,'›',19,'muted')+text(733,136,'›',19,'muted')
-    for i in range(10):
-        b += rect(507+i*34,175,25,13,'blue' if i<3 else 'green' if i<7 else 'purple','none',3,extra=f'class="pulse" style="animation-delay:{i*.15}s"')
-    b += text(507,222,'prefill → checkpoint → cache reuse',10,'muted',True)
+    b += text(505,80,'DUPLICATE PROMPTS / KV REUSE',10,'muted',True,600)
+    for col,cls,label in [('blue','stageA','01  PREFILL LEADER'),('green','stageB','02  CHECKPOINT KV'),('purple','stageC','03  REUSE & DECODE')]:
+        b += f'<g class="{cls}">'+text(505,104,label,10,col,True,600)+'</g>'
+    for j,label in enumerate(['leader','follow A','follow B']):
+        y=131+j*30
+        b += text(505,y+10,label,10,'muted',True)
+        for i in range(8):
+            b += rect(574+i*34,y,26,15,'panel','line',3)
+        if j==0:
+            for i in range(8):
+                b += rect(574+i*34,y,26,15,'blue','none',3,extra=f'class="pulse" style="animation-delay:{i*.2}s"')
+        else:
+            b += '<g class="stageC">'
+            for i in range(8):
+                b += rect(574+i*34,y,26,15,'green' if i<5 else 'purple','none',3)
+            b += '</g>'
+            b += '<g class="stageA">'+text(575,y+11,'waiting for checkpoint',9,'muted',True)+'</g>'
+    b += text(505,234,'shared prefix → independent generation',10,'muted',True)
     b += line(28,267,872,267)
-    b += text(28,287,'OPEN SOURCE / SYSTEMS / EXPERIMENTS',10,'muted',True)
+    b += text(28,287,'AI INFRASTRUCTURE / INFERENCE SYSTEMS',10,'muted',True)
     b += text(872,287,'github.com/yihong-w',10,'muted',True,extra='text-anchor="end"')
     save('header',900,300,'Yihong Wang — AI infrastructure, LLM serving and real-time voice',b)
 
@@ -62,18 +89,49 @@ def generate(theme, c):
     b += text(22,30,'02 / REAL-TIME VOICE',11,'purple',True,600)
     b += text(420,30,'SGLANG-OMNI',10,'muted',True,extra='text-anchor="end"')+line(22,45,420,45)
     b += text(22,76,'Let the reply finish naturally.',19,weight=650)
-    b += text(22,102,'Opt-in natural finish for MiniCPM-o replies',12,'muted')
-    b += text(22,122,'after client input ends, with a bounded tail.',12,'muted')
+    b += text(22,102,'MiniCPM-o natural finish · Haru reference cache',12,'muted')
+    b += text(22,122,'Bounded reply tails and reusable voice encodings.',12,'muted')
     b += rect(22,142,398,53,'inset',r=6)
     for i,h in enumerate([7,13,20,12,25,17,9,22,14,8,18,12,6]):
-        b += rect(37+i*9,169-h/2,4,h,'purple','none',2)
+        b += rect(37+i*9,169-h/2,4,h,'purple','none',2,extra=f'class="wave" style="animation-delay:{i*.12}s"')
     b += text(172,174,'input ends → reply completes',10,'purple',True)
-    b += text(22,218,'Merged upstream · protocol & session tests',11,'muted')
-    b += text(420,218,'#3428 ↗',11,'purple',True,extra='text-anchor="end"')
-    save('voice',442,236,'Real-time voice — bounded natural reply completion, merged SGLang-Omni PR #3428',b)
+    b += text(22,218,'MERGED',10,'green',True,600)
+    b += text(420,218,'#3428 · #5462 ↗',11,'purple',True,extra='text-anchor="end"')
+    save('voice',442,236,'Real-time voice — merged MiniCPM-o natural finish #3428 and Haru reference cache #5462',b)
+
+    for name,idx,title,sub1,sub2,col,footer,tags in [
+        ('benchmarks','03 / BENCHMARKING','Trust the measurements.','vLLM: bound prompts by model vocabulary.','SGLang: isolate LoRA sampling randomness.','green','OPEN / UNDER REVIEW','#75949 · #59232'),
+        ('runtime','04 / RUNTIME RELIABILITY','Handle the edge cases.','Neuron: clean up cancelled streaming requests.','Hardware-independent PD balancer regressions.','blue','OPEN / UNDER REVIEW','#36 · #35'),
+    ]:
+        b=rect(.5,.5,441,235,r=12)+text(22,30,idx,11,col,True,600)+line(22,45,420,45)
+        b+=text(22,76,title,19,weight=650)+text(22,102,sub1,12,'muted')+text(22,122,sub2,12,'muted')
+        b+=rect(22,142,398,53,'inset',r=6)
+        if name=='benchmarks':
+            for i,(label,w) in enumerate([('INPUT',70),('RNG',120),('METRICS',175)]):
+                b+=text(36+i*126,159,label,9,'muted',True)
+                b+=line(36+i*126,178,136+i*126,178)
+                b+=rect(36+i*126,173,20+i*24,8,col,'none',3)
+            b+=text(420,30,'vLLM / SGLang',10,'muted',True,extra='text-anchor="end"')
+        else:
+            for x,label in [(36,'REQUEST'),(174,'CANCEL'),(302,'CLEANUP')]:
+                b+=text(x,173,label,11,col,True,600)
+            b+=text(143,173,'→',12,'muted')+text(272,173,'→',12,'muted')
+            b+=text(420,30,'SGLANG-NEURON',10,'muted',True,extra='text-anchor="end"')
+        b+=text(22,218,footer,9,'muted',True)+text(420,218,tags+' ↗',11,col,True,extra='text-anchor="end"')
+        save(name,442,236,title+' '+sub1+' '+sub2,b)
+
+    merged,opened=DATA['merged'],DATA['open']
+    repos={p['repo'] for p in merged+opened}
+    b=rect(.5,.5,899,103,r=12)
+    for x,n,label,col in [(26,len(merged),'MERGED','purple'),(226,len(opened),'OPEN','green'),(426,len(repos),'REPOSITORIES','blue')]:
+        b+=text(x,49,str(n),32,col,True,700)+text(x,78,label,10,'muted',True,600)
+    b+=line(625,22,625,82)+text(651,42,'AI INFRA / INFERENCE',11,'muted',True,600)
+    b+=text(651,65,'Updated '+DATA['updated_at'][:10],11,'muted',True)
+    b+=text(651,83,'Upstream contribution log ↓',11,'text')
+    save('activity',900,104,f'{len(merged)} merged AI infrastructure PRs, {len(opened)} open PRs across {len(repos)} repositories.',b)
 
     b = rect(.5,.5,899,103,r=12)
-    b += text(24,31,'03 / OPEN SOURCE',11,'green',True,600)
+    b += text(24,31,'05 / OPEN SOURCE',11,'green',True,600)
     b += text(24,60,'Small changes. Careful validation. Upstream contributions.',18,weight=600)
     b += text(24,83,'Explore my pull requests in SGLang, SGLang-Omni and beyond.',12,'muted')
     b += text(866,60,'VIEW PRs ↗',11,'green',True,600,'text-anchor="end"')
