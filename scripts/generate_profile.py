@@ -5,6 +5,13 @@ import json
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT/'contributions.json').read_text())
+
+def status(repo, number):
+    for group, label in [('merged', 'MERGED'), ('open', 'OPEN')]:
+        for pr in DATA[group]:
+            if pr['repo'] == repo and pr['number'] == number:
+                return 'DRAFT' if group == 'open' and pr['draft'] else label
+    return 'NOT LISTED'
 THEMES = {
     'dark': dict(bg='#0d1117', panel='#161b22', inset='#090e15', line='#30363d', text='#e6edf3', muted='#919ba8', blue='#79b8ff', green='#56d6a0', purple='#c5a0ff'),
     'light': dict(bg='#ffffff', panel='#f6f8fa', inset='#f0f4f8', line='#d0d7de', text='#1f2937', muted='#596775', blue='#0969da', green='#087f5b', purple='#8250df'),
@@ -75,15 +82,15 @@ def generate(theme, c):
     b = rect(.5,.5,441,235,r=12)
     b += text(22,30,'01 / LLM SERVING',11,'blue',True,600)
     b += text(420,30,'SGLANG',10,'muted',True,extra='text-anchor="end"')+line(22,45,420,45)
-    b += text(22,76,'Make repeated work reusable.',19,weight=650)
-    b += text(22,102,'Defer duplicate prompts until the first request',12,'muted')
-    b += text(22,122,'checkpoints KV, then reuse the radix cache.',12,'muted')
+    b += text(22,76,'Keep inference moving.',19,weight=650)
+    b += text(22,102,'KV checkpoint reuse for duplicate prompts.',12,'muted')
+    b += text(22,122,'Live NGRAM prep outside the tokenizer event loop.',12,'muted')
     b += rect(22,142,398,53,'inset',r=6)
     b += text(36,163,'IDENTICAL PROMPTS',9,'muted',True)
     b += text(36,182,'leader → checkpoint → followers',12,'blue',True)
-    b += text(22,218,'Scheduler proposal · GPU benchmarks',11,'muted')
-    b += text(420,218,'#49147 ↗',11,'blue',True,extra='text-anchor="end"')
-    save('serving',442,236,'LLM serving — duplicate-prompt KV reuse proposal, SGLang PR #49147',b)
+    b += text(22,218,'KV '+status('sgl-project/sglang',49147)+' · NGRAM '+status('sgl-project/sglang',63965),9,'muted',True)
+    b += text(420,218,'#49147 · #63965 ↗',11,'blue',True,extra='text-anchor="end"')
+    save('serving',442,236,'LLM serving — duplicate-prompt KV reuse #49147 and nonblocking live NGRAM preparation #63965',b)
 
     b = rect(.5,.5,441,235,r=12)
     b += text(22,30,'02 / REAL-TIME VOICE',11,'purple',True,600)
@@ -95,13 +102,13 @@ def generate(theme, c):
     for i,h in enumerate([7,13,20,12,25,17,9,22,14,8,18,12,6]):
         b += rect(37+i*9,169-h/2,4,h,'purple','none',2,extra=f'class="wave" style="animation-delay:{i*.12}s"')
     b += text(172,174,'input ends → reply completes',10,'purple',True)
-    b += text(22,218,'MERGED',10,'green',True,600)
+    b += text(22,218,'MiniCPM-o '+status('sgl-project/sglang-omni',3428)+' · Haru '+status('sgl-project/sglang-omni',5462),8,'green',True,600)
     b += text(420,218,'#3428 · #5462 ↗',11,'purple',True,extra='text-anchor="end"')
     save('voice',442,236,'Real-time voice — merged MiniCPM-o natural finish #3428 and Haru reference cache #5462',b)
 
     for name,idx,title,sub1,sub2,col,footer,tags in [
-        ('benchmarks','03 / BENCHMARKING','Trust the measurements.','vLLM: bound prompts by model vocabulary.','SGLang: isolate LoRA sampling randomness.','green','OPEN / UNDER REVIEW','#75949 · #59232'),
-        ('runtime','04 / RUNTIME RELIABILITY','Handle the edge cases.','Neuron: clean up cancelled streaming requests.','Hardware-independent PD balancer regressions.','blue','OPEN / UNDER REVIEW','#36 · #35'),
+        ('benchmarks','03 / BENCHMARKING','Trust the measurements.','vLLM: bound prompts by model vocabulary.','SGLang: isolate LoRA sampling randomness.','green','vLLM '+status('vllm-project/vllm',75949)+' · LoRA '+status('sgl-project/sglang',59232),'#75949 · #59232'),
+        ('runtime','04 / RUNTIME RELIABILITY','Handle the edge cases.','Neuron: clean up cancelled streaming requests.','Hardware-independent PD balancer regressions.','blue','#36 '+status('sgl-project/sglang-neuron',36)+' · #35 '+status('sgl-project/sglang-neuron',35),'#36 · #35'),
     ]:
         b=rect(.5,.5,441,235,r=12)+text(22,30,idx,11,col,True,600)+line(22,45,420,45)
         b+=text(22,76,title,19,weight=650)+text(22,102,sub1,12,'muted')+text(22,122,sub2,12,'muted')
@@ -120,6 +127,30 @@ def generate(theme, c):
         b+=text(22,218,footer,9,'muted',True)+text(420,218,tags+' ↗',11,col,True,extra='text-anchor="end"')
         save(name,442,236,title+' '+sub1+' '+sub2,b)
 
+    b=rect(.5,.5,441,235,r=12)+text(22,30,'05 / MODEL CORRECTNESS',11,'purple',True,600)+line(22,45,420,45)
+    b+=text(420,30,'SGLANG',10,'muted',True,extra='text-anchor="end"')
+    b+=text(22,76,'Keep cached state correct.',19,weight=650)
+    b+=text(22,102,'Refresh FoPE tables after direct weight updates.',12,'muted')
+    b+=text(22,122,'Preserve buffer identity for captured CUDA graphs.',12,'muted')
+    b+=rect(22,142,398,53,'inset',r=6)
+    b+=text(36,163,'DIRECT UPDATE → IN-PLACE REFRESH',10,'purple',True,600)
+    b+=text(36,182,'FP32 / BF16 · eager + graph replay',10,'muted',True)
+    b+=text(22,218,status('sgl-project/sglang',63777),10,'green',True,600)
+    b+=text(420,218,'#63777 ↗',11,'purple',True,extra='text-anchor="end"')
+    save('correctness',442,236,'SGLang FoPE cache refresh after direct weight updates, '+status('sgl-project/sglang',63777)+' PR #63777',b)
+
+    b=rect(.5,.5,441,235,r=12)+text(22,30,'06 / KV CACHE INTEGRATION',11,'green',True,600)+line(22,45,420,45)
+    b+=text(420,30,'LMCACHE',10,'muted',True,extra='text-anchor="end"')
+    b+=text(22,76,'Build against the right SDK.',19,weight=650)
+    b+=text(22,102,'Inherit Mooncake SDK include paths and macros.',12,'muted')
+    b+=text(22,122,'Match the selected SDK compiler configuration.',12,'muted')
+    b+=rect(22,142,398,53,'inset',r=6)
+    b+=text(36,163,'MOONCAKE SDK → NATIVE ADAPTER',10,'green',True,600)
+    b+=text(36,182,'compile_commands.json · ordered -D / -U',10,'muted',True)
+    b+=text(22,218,status('LMCache/LMCache',7970),10,'muted',True,600)
+    b+=text(420,218,'#7970 ↗',11,'green',True,extra='text-anchor="end"')
+    save('cache',442,236,'LMCache Mooncake SDK compiler configuration integration, '+status('LMCache/LMCache',7970)+' PR #7970',b)
+
     merged,opened=DATA['merged'],DATA['open']
     repos={p['repo'] for p in merged+opened}
     b=rect(.5,.5,899,103,r=12)
@@ -131,7 +162,7 @@ def generate(theme, c):
     save('activity',900,104,f'{len(merged)} merged AI infrastructure PRs, {len(opened)} open PRs across {len(repos)} repositories.',b)
 
     b = rect(.5,.5,899,103,r=12)
-    b += text(24,31,'05 / OPEN SOURCE',11,'green',True,600)
+    b += text(24,31,'07 / OPEN SOURCE',11,'green',True,600)
     b += text(24,60,'Small changes. Careful validation. Upstream contributions.',18,weight=600)
     b += text(24,83,'Explore my pull requests in SGLang, SGLang-Omni and beyond.',12,'muted')
     b += text(866,60,'VIEW PRs ↗',11,'green',True,600,'text-anchor="end"')

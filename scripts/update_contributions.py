@@ -19,6 +19,7 @@ REPOSITORIES = [
     'sgl-project/sglang', 'sgl-project/sglang-omni',
     'sgl-project/sglang-neuron', 'vllm-project/vllm',
     'OpenRSI-Foundation/OpenRSI-Index',
+    'LMCache/LMCache',
 ]
 
 
@@ -39,7 +40,7 @@ def search(state):
             repo = p['repository_url'].removeprefix('https://api.github.com/repos/')
             if repo not in REPOSITORIES:
                 raise RuntimeError('Unexpected repository in search results')
-            results.append(dict(repo=repo, number=p['number'], title=p['title'], url=p['html_url'], draft=p.get('draft', False), merged_at=p['pull_request'].get('merged_at')))
+            results.append(dict(repo=repo, number=p['number'], title=p['title'], url=p['html_url'], draft=p.get('draft', False), merged_at=p['pull_request'].get('merged_at'), updated_at=p['updated_at']))
         if len(results) >= data['total_count']:
             break
         if not data['items']:
@@ -52,7 +53,7 @@ def search(state):
 
 def table(prs, merged):
     rows = ['| Repository | Contribution | ' + ('Merged' if merged else 'Status') + ' |', '| :--- | :--- | :--- |']
-    for p in sorted(prs, key=lambda p: p.get('merged_at') or '', reverse=True):
+    for p in sorted(prs, key=lambda p: p.get('merged_at') or p.get('updated_at', ''), reverse=True):
         title = re.sub(r'^(?:\[[^]]+\]\s*)+', '', p['title']).replace('|', '\\|').replace('\n', ' ')
         status = p['merged_at'][:10] if merged else ('Draft' if p['draft'] else 'Open')
         rows.append(f"| **{p['repo'].split('/')[-1]}** | [#{p['number']} · {title}]({p['url']}) | {status} |")
@@ -92,6 +93,9 @@ def main():
     readme = before + '<!-- contributions:start -->\n\n' + content + '\n\n<!-- contributions:end -->' + after
     alt = f"AI infrastructure contributions: {len(data['merged'])} merged upstream PRs and {len(data['open'])} open PRs across {len(REPOSITORIES)} repositories. Status checked {data['updated_at'][:10]}."
     readme = re.sub(r'alt="AI infrastructure contributions:[^"]+"', lambda _: f'alt="{alt}"', readme)
+    scope = ' '.join(f'repo:{r}' for r in REPOSITORIES)
+    all_prs = 'https://github.com/pulls?' + urlencode({'q': 'is:pr author:yihong-w '+scope})
+    readme = re.sub(r'(<a href=")[^"]+("><picture>\s*<source[^>]+assets/upstream-dark\.svg)', lambda m: m[1] + all_prs + m[2], readme)
     path.write_text(readme)
     subprocess.run([sys.executable, str(ROOT/'scripts/generate_profile.py')], check=True)
     print(f"Updated {len(data['merged'])} merged and {len(data['open'])} open AI infrastructure PRs.")

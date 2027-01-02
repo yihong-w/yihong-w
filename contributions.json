@@ -1,113 +1,159 @@
 {
-  "updated_at": "2026-12-28 08:25:08 UTC",
+  "updated_at": "2027-01-02 00:14:15 UTC",
+  "repositories": [
+    "sgl-project/sglang",
+    "sgl-project/sglang-omni",
+    "sgl-project/sglang-neuron",
+    "vllm-project/vllm",
+    "OpenRSI-Foundation/OpenRSI-Index",
+    "LMCache/LMCache"
+  ],
   "merged": [
     {
-      "repo": "sgl-project/sglang-omni",
-      "number": 5462,
-      "title": "[Haru][P2-3] Cache voice-reference codec encodings by WAV hash",
-      "url": "https://github.com/sgl-project/sglang-omni/pull/5462",
-      "merged_at": "2026-12-28T06:57:38Z",
-      "draft": false
-    },
-    {
-      "repo": "OpenRSI-Foundation/OpenRSI-Index",
-      "number": 471,
-      "title": "Harness: make the shared Docker test client usable on macOS",
-      "url": "https://github.com/OpenRSI-Foundation/OpenRSI-Index/pull/471",
-      "merged_at": "2026-12-16T07:28:24Z",
-      "draft": false
-    },
-    {
-      "repo": "OpenRSI-Foundation/OpenRSI-Index",
-      "number": 470,
-      "title": "Harness: validate finite non-negative task time budgets",
-      "url": "https://github.com/OpenRSI-Foundation/OpenRSI-Index/pull/470",
-      "merged_at": "2026-12-16T07:28:19Z",
-      "draft": false
-    },
-    {
-      "repo": "OpenRSI-Foundation/OpenRSI-Index",
-      "number": 469,
-      "title": "Harness: accept ZIP entries without Unix file-type bits",
-      "url": "https://github.com/OpenRSI-Foundation/OpenRSI-Index/pull/469",
-      "merged_at": "2026-12-16T07:28:14Z",
-      "draft": false
-    },
-    {
-      "repo": "OpenRSI-Foundation/OpenRSI-Index",
-      "number": 468,
-      "title": "Harness: report invalid UTF-8 reward files as verifier errors",
-      "url": "https://github.com/OpenRSI-Foundation/OpenRSI-Index/pull/468",
-      "merged_at": "2026-12-16T07:28:09Z",
-      "draft": false
-    },
-    {
-      "repo": "sgl-project/sglang-omni",
-      "number": 5031,
-      "title": "Fix missing Haru dependency in CPU unit test CI",
-      "url": "https://github.com/sgl-project/sglang-omni/pull/5031",
-      "merged_at": "2026-12-06T03:01:36Z",
-      "draft": false
-    },
-    {
-      "repo": "sgl-project/sglang-omni",
-      "number": 3428,
-      "title": "[Feature] Let MiniCPM-o replies finish naturally after input end",
-      "url": "https://github.com/sgl-project/sglang-omni/pull/3428",
-      "merged_at": "2026-12-06T18:57:19Z",
-      "draft": false
-    },
-    {
       "repo": "sgl-project/sglang",
-      "number": 47680,
-      "title": "[Fix] mem_cache: Skip Mamba checkpoint donation when slots are exhausted",
-      "url": "https://github.com/sgl-project/sglang/pull/47680",
-      "merged_at": "2026-11-02T04:26:04Z",
-      "draft": false
-    }
-  ],
-  "open": [
-    {
-      "repo": "vllm-project/vllm",
-      "number": 75949,
-      "title": "[Bugfix][Benchmark] Bound latency prompts by model vocabulary",
-      "url": "https://github.com/vllm-project/vllm/pull/75949",
-      "draft": false
-    },
-    {
-      "repo": "sgl-project/sglang-neuron",
-      "number": 36,
-      "title": "fix: clean up streaming requests cancelled before response headers",
-      "url": "https://github.com/sgl-project/sglang-neuron/pull/36",
-      "draft": false
-    },
-    {
-      "repo": "sgl-project/sglang-neuron",
-      "number": 35,
-      "title": "test: add hardware-independent PD balancer regression tests",
-      "url": "https://github.com/sgl-project/sglang-neuron/pull/35",
-      "draft": false
+      "number": 63777,
+      "title": "[Fix] rotary: Refresh FoPE cache after direct weight updates",
+      "url": "https://github.com/sgl-project/sglang/pull/63777",
+      "draft": false,
+      "merged_at": "2027-01-01T08:05:55Z",
+      "updated_at": "2027-01-01T08:05:55Z"
     },
     {
       "repo": "sgl-project/sglang",
       "number": 59232,
       "title": "[Fix] benchmark: Isolate LoRA sampling from dataset and timing RNGs",
       "url": "https://github.com/sgl-project/sglang/pull/59232",
-      "draft": false
+      "draft": false,
+      "merged_at": "2026-12-29T11:39:11Z",
+      "updated_at": "2026-12-29T11:39:11Z"
+    },
+    {
+      "repo": "sgl-project/sglang-omni",
+      "number": 5462,
+      "title": "[Haru][P2-3] Cache voice-reference codec encodings by WAV hash",
+      "url": "https://github.com/sgl-project/sglang-omni/pull/5462",
+      "draft": false,
+      "merged_at": "2026-12-28T06:57:38Z",
+      "updated_at": "2026-12-28T06:58:16Z"
+    },
+    {
+      "repo": "OpenRSI-Foundation/OpenRSI-Index",
+      "number": 471,
+      "title": "Harness: make the shared Docker test client usable on macOS",
+      "url": "https://github.com/OpenRSI-Foundation/OpenRSI-Index/pull/471",
+      "draft": false,
+      "merged_at": "2026-12-16T07:28:24Z",
+      "updated_at": "2026-12-16T07:31:39Z"
+    },
+    {
+      "repo": "OpenRSI-Foundation/OpenRSI-Index",
+      "number": 470,
+      "title": "Harness: validate finite non-negative task time budgets",
+      "url": "https://github.com/OpenRSI-Foundation/OpenRSI-Index/pull/470",
+      "draft": false,
+      "merged_at": "2026-12-16T07:28:19Z",
+      "updated_at": "2026-12-16T07:28:20Z"
+    },
+    {
+      "repo": "OpenRSI-Foundation/OpenRSI-Index",
+      "number": 469,
+      "title": "Harness: accept ZIP entries without Unix file-type bits",
+      "url": "https://github.com/OpenRSI-Foundation/OpenRSI-Index/pull/469",
+      "draft": false,
+      "merged_at": "2026-12-16T07:28:14Z",
+      "updated_at": "2026-12-16T07:28:14Z"
+    },
+    {
+      "repo": "OpenRSI-Foundation/OpenRSI-Index",
+      "number": 468,
+      "title": "Harness: report invalid UTF-8 reward files as verifier errors",
+      "url": "https://github.com/OpenRSI-Foundation/OpenRSI-Index/pull/468",
+      "draft": false,
+      "merged_at": "2026-12-16T07:28:09Z",
+      "updated_at": "2026-12-16T07:28:10Z"
+    },
+    {
+      "repo": "sgl-project/sglang-omni",
+      "number": 3428,
+      "title": "[Feature] Let MiniCPM-o replies finish naturally after input end",
+      "url": "https://github.com/sgl-project/sglang-omni/pull/3428",
+      "draft": false,
+      "merged_at": "2026-12-06T18:57:19Z",
+      "updated_at": "2026-12-07T04:56:35Z"
+    },
+    {
+      "repo": "sgl-project/sglang-omni",
+      "number": 5031,
+      "title": "Fix missing Haru dependency in CPU unit test CI",
+      "url": "https://github.com/sgl-project/sglang-omni/pull/5031",
+      "draft": false,
+      "merged_at": "2026-12-06T03:01:36Z",
+      "updated_at": "2026-12-06T03:01:37Z"
+    },
+    {
+      "repo": "sgl-project/sglang",
+      "number": 47680,
+      "title": "[Fix] mem_cache: Skip Mamba checkpoint donation when slots are exhausted",
+      "url": "https://github.com/sgl-project/sglang/pull/47680",
+      "draft": false,
+      "merged_at": "2026-11-02T04:26:04Z",
+      "updated_at": "2026-11-02T04:26:04Z"
+    }
+  ],
+  "open": [
+    {
+      "repo": "LMCache/LMCache",
+      "number": 7970,
+      "title": "[Build][Bugfix] Inherit compiler settings from the selected Mooncake SDK",
+      "url": "https://github.com/LMCache/LMCache/pull/7970",
+      "draft": false,
+      "merged_at": null,
+      "updated_at": "2027-01-02T00:10:30Z"
+    },
+    {
+      "repo": "sgl-project/sglang",
+      "number": 63965,
+      "title": "[Fix] ngram: Prepare live corpora without blocking the tokenizer event loop",
+      "url": "https://github.com/sgl-project/sglang/pull/63965",
+      "draft": false,
+      "merged_at": null,
+      "updated_at": "2027-01-01T21:45:52Z"
+    },
+    {
+      "repo": "vllm-project/vllm",
+      "number": 75949,
+      "title": "[Bugfix][Benchmark] Bound latency prompts by model vocabulary",
+      "url": "https://github.com/vllm-project/vllm/pull/75949",
+      "draft": false,
+      "merged_at": null,
+      "updated_at": "2027-01-01T16:03:45Z"
     },
     {
       "repo": "sgl-project/sglang",
       "number": 49147,
       "title": "[Perf] scheduler: Defer duplicate prompts until KV checkpoint",
       "url": "https://github.com/sgl-project/sglang/pull/49147",
-      "draft": false
+      "draft": false,
+      "merged_at": null,
+      "updated_at": "2026-12-30T07:54:05Z"
+    },
+    {
+      "repo": "sgl-project/sglang-neuron",
+      "number": 36,
+      "title": "fix: clean up streaming requests cancelled before response headers",
+      "url": "https://github.com/sgl-project/sglang-neuron/pull/36",
+      "draft": false,
+      "merged_at": null,
+      "updated_at": "2026-12-28T08:18:08Z"
+    },
+    {
+      "repo": "sgl-project/sglang-neuron",
+      "number": 35,
+      "title": "test: add hardware-independent PD balancer regression tests",
+      "url": "https://github.com/sgl-project/sglang-neuron/pull/35",
+      "draft": false,
+      "merged_at": null,
+      "updated_at": "2026-12-28T08:16:10Z"
     }
-  ],
-  "repositories": [
-    "sgl-project/sglang",
-    "sgl-project/sglang-omni",
-    "sgl-project/sglang-neuron",
-    "vllm-project/vllm",
-    "OpenRSI-Foundation/OpenRSI-Index"
   ]
 }
